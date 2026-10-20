@@ -75,4 +75,4 @@ To re-collect responses (stage 1), set an OpenRouter API key: create `.env` with
 
 ## License
 
-MIT (see `LICENSE`).
+MIT (see `LICENSE`). Cite as DOI 10.5281/zenodo.23510631.
