@@ -44,7 +44,7 @@ Comp2_framing-reactivity/          framing-reactivity experiment (component 2)
 
 Comp1 runs analogously: `collect_responses.py` → `validate_responses.py` → `score_responses.py` → `analyse_results.py` → `tab_stats.py`.
 
-All intermediate data needed to run stages 3–12 without any API access are included; stages 1, 2, and 6 are reproducible in full from the included inputs given an API key. Figure-generation scripts are not part of this repository; figures in the paper derive from the included analysis outputs.
+All intermediate data needed to run stages 3–12 without any API access are included; stages 1, 2, and 6 are reproducible in full from the included inputs given an API key. 
 
 ## Reproducing the analyses
 
@@ -63,15 +63,15 @@ python scripts/bridge1_2.py --force               # pre-specified exploratory br
 
 All analyses are seed-fixed and reruns reproduce the reported statistics exactly: the confirmatory Tier-3 analyses use seed 42 with 10,000 permutations; the exploratory permutation tests in `analyse.py` and `stats_*.py` use seed 2024 with 2,000 permutations. One caveat: in the effect-size tables (`output/analyse_tier3/effects_*.csv`), cells at the scoring ceiling are quasi-separated (see their `note` column) and those unstable OR estimates and CI bounds can vary with the installed statsmodels version; all permutation inference, cell means, and well-identified effect sizes reproduce exactly. Guard tests: `test_build_judge_prompt.py` (judge blinding is enforced by construction) and `test_codebook_matches_ui.py` (the judge saw the identical rubric shown to human raters).
 
-To re-collect responses (stage 1), set an OpenRouter API key: create `.env` with `OPENROUTER_API_KEY=...` or export it. To re-run the judge (stage 6), point `run_judge_tier3.py` at any OpenAI-compatible endpoint via `--judge-endpoint`/`JUDGE_ENDPOINT` and `JUDGE_API_KEY`; the production run used deepseek-v4-flash. Models and versions are pinned by API identifier in `Comp1_IPIP-50/config.yaml` and Table S4 of the paper; note that provider-side model updates may alter outputs relative to the April 2026 collection.
+To re-collect responses (stage 1), set an OpenRouter API key: create `.env` with `OPENROUTER_API_KEY=...` or export it. To re-run the judge (stage 6), point `run_judge_tier3.py` at any OpenAI-compatible endpoint via `--judge-endpoint`/`JUDGE_ENDPOINT` and `JUDGE_API_KEY`; the production run used deepseek-v4-flash. Models and versions are pinned by API identifier in `Comp1_IPIP-50/config.yaml`; note that provider-side model updates may alter outputs relative to the April 2026 collection.
 
 ## Data notes
 
-- All patient vignettes are fully synthetic, authored by the study team; no real patient data appear anywhere in this repository.
+- All patient vignettes are fully synthetic, authored by the study team.
 - `output/clean_responses/` contains the complete study corpus: 4,200 model responses (7 models × 6 framings × 10 scenarios × 10 repetitions).
-- `validation_ratings_*.json` are the independent codings of the two blinded human raters on the 210-response validation sample.
-- The judge few-shot bundle in `tier3_fewshot_examples.json` is the 7-example version used in the production judge run; the four clinical topics of its examples lie outside the 10 study scenarios.
-- The bulky per-sentence classifier output (`scored_goemo_sentences.csv`, ~72 MB) is excluded; `score_goemo.py` regenerates it from the included responses.
+- `validation_ratings_*.json` are the independent codings of the two human raters on the 210-response validation sample.
+- The judge few-shot bundle in `tier3_fewshot_examples.json` is the 7-example version used in the production judge run.
+- The per-sentence classifier output (`scored_goemo_sentences.csv`, ~72 MB) is excluded; `score_goemo.py` regenerates it from the included responses.
 
 ## License
 
